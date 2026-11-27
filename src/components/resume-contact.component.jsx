@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import "../css-files/resume.css";
 
 const ResumeContact = () => {
   const [visible, setVisible] = useState(false);
@@ -23,7 +24,7 @@ const ResumeContact = () => {
     if (contactRef.current) observer.observe(contactRef.current);
 
     return () => observer.disconnect();
-  });
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -62,10 +63,12 @@ const ResumeContact = () => {
           className={`contact ${visible ? "slide-in" : ""}`}
         >
           <div className="contact-info">
-            <h1>
-              Contact
+            <span className="eyebrow">Start a conversation</span>
+            <h1 id="contact-heading">
+              Tell us about your project
               <i
                 className="bi bi-phone"
+                aria-hidden="true"
                 style={{
                   fontSize: "2rem",
                   padding: "10px",
@@ -73,6 +76,10 @@ const ResumeContact = () => {
                 }}
               ></i>
             </h1>
+            <p className="contact-intro">
+              Share a few details and you'll get a reply within one business day
+              with next steps and a clear quote.
+            </p>
             <div>
               {submitted ? (
                 <div className="contact-success" role="status">
@@ -82,7 +89,7 @@ const ResumeContact = () => {
                   ></i>
                   <p>
                     Thanks for reaching out! Your message has been sent
-                    successfully — I'll get back to you shortly.
+                    successfully. We'll get back to you shortly.
                   </p>
                 </div>
               ) : (
@@ -93,6 +100,7 @@ const ResumeContact = () => {
                   data-netlify="true"
                   netlify-honeypot="bot-field"
                   onSubmit={handleSubmit}
+                  aria-busy={submitting}
                 >
                   <input type="hidden" name="form-name" value="contact" />
                   <p hidden>
@@ -106,7 +114,8 @@ const ResumeContact = () => {
                       id="name"
                       type="text"
                       name="Name"
-                      placeholder="Name"
+                      placeholder="Your name"
+                      autoComplete="name"
                       required
                     />
                   </div>
@@ -117,6 +126,8 @@ const ResumeContact = () => {
                       type="tel"
                       name="number"
                       placeholder="Phone number"
+                      autoComplete="tel"
+                      inputMode="tel"
                       required
                     />
                   </div>
@@ -127,6 +138,7 @@ const ResumeContact = () => {
                       type="email"
                       name="email"
                       placeholder="Email address"
+                      autoComplete="email"
                       required
                     />
                   </div>
@@ -150,6 +162,21 @@ const ResumeContact = () => {
                 </form>
               )}
             </div>
+            <p className="contact-alt">
+              Prefer to talk first?{" "}
+              <a
+                href="https://wa.me/2349137190738"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chat on WhatsApp
+              </a>{" "}
+              or email{" "}
+              <a href="mailto:theeasybstudio@gmail.com">
+                theeasybstudio@gmail.com
+              </a>
+              .
+            </p>
           </div>
         </div>
       </section>

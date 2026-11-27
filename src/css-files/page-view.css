@@ -23,6 +23,75 @@
   z-index: -1;
 }
 
+.main-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      560px circle at 82% 12%,
+      rgba(14, 165, 233, 0.34),
+      transparent 62%
+    ),
+    radial-gradient(
+      520px circle at 8% 88%,
+      rgba(56, 189, 248, 0.18),
+      transparent 68%
+    );
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+
+.hero-badge.active,
+.main-view .hero-badge {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+  animation: availablePulse 2.4s var(--ease-out) infinite;
+}
+
+@keyframes availablePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(74, 222, 128, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
 .big-heading {
   position: relative;
   opacity: 0;
@@ -101,6 +170,61 @@
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s var(--ease-out) 0.3s,
+    transform 0.8s var(--ease-out) 0.3s,
+    filter 0.8s var(--ease-out) 0.3s;
+}
+
+.hero-actions.active {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+.hero-actions .btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hero-actions .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.hero-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.hero-whatsapp:hover {
+  color: #fff;
+}
+
+.hero-whatsapp i {
+  color: #4ade80;
+  font-size: 1.1rem;
 }
 
 /* ============== Image showcase ============== */
@@ -266,6 +390,37 @@
   filter: blur(0);
 }
 
+.about-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.portfolio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--brand-500);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow);
+  transition:
+    transform var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
+}
+
+.portfolio-btn:hover {
+  background: var(--brand-600);
+  transform: translateY(-2px);
+}
+
 /* ============== Skills / Experience ============== */
 .expirence-section {
   display: flex;
@@ -273,8 +428,53 @@
   align-items: center;
   gap: 28px;
   padding: clamp(48px, 8vw, 96px) clamp(16px, 4vw, 48px);
-  background: var(--bg-soft);
+  background: var(--bg-tint);
   position: relative;
+}
+
+.service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: var(--brand-50);
+  color: var(--brand-600);
+  font-size: 1.35rem;
+}
+
+body.active .service-icon {
+  background: rgba(14, 165, 233, 0.15);
+  color: var(--brand-300);
+}
+
+.service-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.service-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brand-600);
+  font-weight: 600;
+}
+
+.service-cta a:hover {
+  color: var(--brand-500);
+}
+
+body.active .service-cta a {
+  color: var(--brand-300);
 }
 
 .skills-h1 {
@@ -396,6 +596,14 @@
   transition-delay: 200ms;
 }
 
+.content .sec-content:nth-child(3) h3 {
+  transition-delay: 240ms;
+}
+
+.content .sec-content:nth-child(3) p {
+  transition-delay: 320ms;
+}
+
 .skills-h1.slide-in,
 .sec-content h3.slide-in,
 .sec-content p.slide-in {
@@ -412,7 +620,7 @@
   justify-content: center;
   align-items: center;
   gap: 28px;
-  background: var(--bg);
+  background: transparent;
   position: relative;
 }
 
@@ -430,6 +638,7 @@
   justify-content: center;
   width: 48px;
   height: 48px;
+  padding: 0;
   border-radius: 50%;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -501,6 +710,13 @@
   transform: scale(1.04);
 }
 
+.testimony-rating {
+  display: flex;
+  gap: 2px;
+  color: #f59e0b;
+  font-size: 0.8rem;
+}
+
 .testimony-image small {
   color: var(--text-muted);
   font-size: 0.85rem;
@@ -535,10 +751,12 @@
   margin-top: 0;
 }
 
-.dots span {
+.dots button {
   display: inline-block;
   width: 10px;
   height: 10px;
+  padding: 0;
+  border: none;
   border-radius: 50%;
   background: var(--border-strong);
   margin: 0;
@@ -548,9 +766,13 @@
     transform var(--t-fast) var(--ease-out);
 }
 
-.dots span:hover {
+.dots button:hover {
   transform: scale(1.2);
   background: var(--brand-300);
+}
+
+.dots button.active {
+  background: var(--brand-500);
 }
 
 /* ============== Contact footer ============== */
@@ -559,7 +781,7 @@
   text-align: center;
   padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 48px);
   width: 100%;
-  background: var(--bg-soft);
+  background: var(--bg-tint);
   color: var(--text);
   position: relative;
 }

@@ -1,14 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-const Footer = ({ targetRef }) => {
+const Footer = () => {
   const [visible, setVisible] = useState({});
-  const refs = {
-    h1: useRef(null),
-    mail: useRef(null),
-    number: useRef(null),
-    linkedin: useRef(null),
-    facebook: useRef(null),
-  };
+  const refs = useMemo(
+    () => ({
+      h1: { current: null },
+      mail: { current: null },
+      number: { current: null },
+      linkedin: { current: null },
+      facebook: { current: null },
+    }),
+    [],
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,16 +34,17 @@ const Footer = ({ targetRef }) => {
     });
 
     return () => observer.disconnect();
-  });
+  }, [refs]);
 
   return (
-    <footer ref={targetRef} className="portfolio-contact">
+    <footer className="portfolio-contact">
+      <span className="eyebrow">Let's build something</span>
       <h1
         ref={refs.h1}
         data-id="h1"
         className={`${visible["h1"] ? "slide-in" : ""}`}
       >
-        let't work great things together
+        Let's work on great things together
       </h1>
 
       <div className="contact-grid">
@@ -51,9 +55,14 @@ const Footer = ({ targetRef }) => {
         >
           <i
             className="devicon-google-plain colored"
+            aria-hidden="true"
             style={{ fontSize: "1.5rem", color: "var(--brand-500)" }}
           ></i>
-          <p>theeasybstudio@gmail.com</p>
+          <p>
+            <a href="mailto:theeasybstudio@gmail.com">
+              theeasybstudio@gmail.com
+            </a>
+          </p>
         </div>
 
         <div
@@ -63,11 +72,12 @@ const Footer = ({ targetRef }) => {
         >
           <i
             className="bi bi-whatsapp"
+            aria-hidden="true"
             style={{ fontSize: "1.5rem", color: "var(--brand-500)" }}
           ></i>
           <p>
             <a
-              href="https://wa.me/234917190738"
+              href="https://wa.me/2349137190738"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -83,6 +93,7 @@ const Footer = ({ targetRef }) => {
         >
           <i
             className="devicon-linkedin-plain colored"
+            aria-hidden="true"
             style={{ fontSize: "1.5rem", color: "var(--brand-500)" }}
           ></i>
           <p>
@@ -91,7 +102,7 @@ const Footer = ({ targetRef }) => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              linkedin
+              LinkedIn
             </a>
           </p>
         </div>
@@ -103,6 +114,7 @@ const Footer = ({ targetRef }) => {
         >
           <i
             className="devicon-facebook-plain colored"
+            aria-hidden="true"
             style={{ fontSize: "1.5rem", color: "var(--brand-500)" }}
           ></i>
           <p>

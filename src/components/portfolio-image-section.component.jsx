@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const ImageSection = () => {
   const [visibleSections, setVisibleSections] = useState({});
-  const refs = {
-    sec1: useRef(null),
-    sec2: useRef(null),
-  };
+  const refs = useMemo(
+    () => ({
+      sec1: { current: null },
+      sec2: { current: null },
+    }),
+    [],
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,7 +31,7 @@ const ImageSection = () => {
     });
 
     return () => observer.disconnect();
-  });
+  }, [refs]);
 
   return (
     <section className="image-page">
@@ -38,7 +41,13 @@ const ImageSection = () => {
         className={`sec-image ${visibleSections["sec1"] ? "slide-in" : ""}`}
       >
         <h2>Web apps</h2>
-        <img className="img1" src="/images (14).jpeg" alt="web app" />
+        <img
+          className="img1"
+          src="/images (14).jpeg"
+          alt="Web application interface designed by The EasyB Studio"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
       <div
@@ -47,7 +56,13 @@ const ImageSection = () => {
         className={`sec-image ${visibleSections["sec2"] ? "slide-in" : ""}`}
       >
         <h2>Mobile apps</h2>
-        <img className="img2" src="/images (22).jpeg" alt="mobile app" />
+        <img
+          className="img2"
+          src="/images (22).jpeg"
+          alt="Mobile application interface designed by The EasyB Studio"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </section>
   );

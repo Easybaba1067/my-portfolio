@@ -2,14 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/public/easybaba-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="%PUBLIC_URL%/easybaba-icon.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/easybaba-icon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="preload"
+      as="image"
+      href="%PUBLIC_URL%/vadim-artyukhin-7yIrWv-QqFc-unsplash.jpg"
+      fetchpriority="high"
+    />
+
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
@@ -22,34 +33,71 @@
     />
     <meta
       name="keywords"
-      content="professional website developer, web
-    application, web development, responsive design, full-stack developer, build
-    user friendly websites, website developer, professional, business website,
-    company website,e-commerce website, school website, business website"
+      content="website developer, web application development, responsive design, full-stack developer, mobile app developer, custom software, business website, e-commerce website, school website, The EasyB Studio"
     />
     <meta
       name="description"
-      content="The Easyb Studio Website Development Service"
+      content="The EasyB Studio builds high-performing websites, web apps, mobile apps, and custom software that solve real business problems and help brands grow."
     />
-    <link rel="apple-touch-icon" href="/public/easybaba icon.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <link rel="icon" href="%PUBLIC_URL%/easybaba-icon.png" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <meta name="author" content="Oluwole Israel, The EasyB Studio" />
+    <meta name="robots" content="index, follow" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Welcome to The Easyb Studio</title>
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="The EasyB Studio | Web, Mobile & Custom Software Development"
+    />
+    <meta
+      property="og:description"
+      content="We build high-performing websites, web apps, mobile apps, and custom software that solve real business problems."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/profile-image.jpeg" />
+    <meta property="og:site_name" content="The EasyB Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="The EasyB Studio | Web, Mobile & Custom Software Development"
+    />
+    <meta
+      name="twitter:description"
+      content="We build high-performing websites, web apps, mobile apps, and custom software that solve real business problems."
+    />
+    <meta name="twitter:image" content="%PUBLIC_URL%/profile-image.jpeg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "The EasyB Studio",
+        "description": "A web, mobile, and custom software development studio helping startups and businesses launch high-performing digital products.",
+        "email": "theeasybstudio@gmail.com",
+        "telephone": "+2349137190738",
+        "areaServed": "Worldwide",
+        "sameAs": [
+          "https://www.linkedin.com/in/olasunkanmi-israel-37a967449",
+          "https://www.facebook.com/Oluwoleisraeldev"
+        ]
+      }
+    </script>
+
+    <title>The EasyB Studio | Web, Mobile & Custom Software Development</title>
   </head>
   <body>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var prefersDark =
+            !saved &&
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (saved === "dark" || prefersDark) {
+            document.body.classList.add("active");
+          }
+        } catch (error) {}
+      })();
+    </script>
+
     <!-- Static form so Netlify can detect the form at build time -->
     <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="contact" />
@@ -60,16 +108,5 @@
       <input name="bot-field" />
     </form>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
-  <script src="/src/index.js"></script>
 </html>

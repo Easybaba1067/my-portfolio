@@ -7,7 +7,7 @@ a {
 }
 
 .background {
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
 }
 
@@ -35,6 +35,25 @@ a {
   inset: 0;
   background: rgba(8, 10, 14, 0.66);
   z-index: -1;
+}
+
+.resume-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      520px circle at 84% 16%,
+      rgba(14, 165, 233, 0.32),
+      transparent 62%
+    ),
+    radial-gradient(
+      480px circle at 12% 86%,
+      rgba(56, 189, 248, 0.18),
+      transparent 68%
+    );
 }
 
 @keyframes riseIn {
@@ -169,6 +188,31 @@ a {
   -webkit-text-fill-color: var(--brand-300);
 }
 
+.resume-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  z-index: 1;
+  animation: riseIn 0.9s var(--ease-out) 0.35s both;
+}
+
+.resume-actions .btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.resume-actions .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
 /* ===== About ===== */
 .resume-about-content {
   border-radius: var(--r-xl);
@@ -217,7 +261,7 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 32px;
-  background: var(--bg);
+  background: transparent;
 }
 
 .career-wrap {
@@ -506,7 +550,7 @@ body.active .profession .seperate li:hover {
   text-align: center;
   font-family: var(--ff-sans);
   font-style: normal;
-  background: var(--bg-soft);
+  background: var(--bg-tint);
   position: relative;
   opacity: 0;
   transform: translateY(22px);
@@ -550,6 +594,34 @@ body.active .profession .seperate li:hover {
 
 .contact-info h1 i {
   color: var(--brand-500) !important;
+}
+
+.contact-intro {
+  max-width: 520px;
+  margin: -8px auto 24px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.contact-alt {
+  margin: 20px auto 0;
+  color: var(--text-subtle);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.contact-alt a {
+  color: var(--brand-600);
+  font-weight: 600;
+}
+
+.contact-alt a:hover {
+  color: var(--brand-500);
+}
+
+body.active .contact-alt a {
+  color: var(--brand-300);
 }
 
 .contact form {

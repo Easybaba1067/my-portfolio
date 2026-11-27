@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const ResumeAbout = () => {
   const [visible, setVisible] = useState({});
-  const refs = {
-    h1: useRef(null),
-    p: useRef(null),
-  };
+  const refs = useMemo(
+    () => ({
+      h1: { current: null },
+      p: { current: null },
+    }),
+    [],
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,7 +31,7 @@ const ResumeAbout = () => {
     });
 
     return () => observer.disconnect();
-  });
+  }, [refs]);
 
   return (
     <section className="about">

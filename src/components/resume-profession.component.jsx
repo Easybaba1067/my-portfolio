@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const Profession = () => {
   const myStyle = {
@@ -8,9 +8,12 @@ const Profession = () => {
   };
 
   const [visible, setVisible] = useState({});
-  const refs = {
-    section: useRef(null),
-  };
+  const refs = useMemo(
+    () => ({
+      section: { current: null },
+    }),
+    [],
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,7 +34,7 @@ const Profession = () => {
     if (refs.section.current) observer.observe(refs.section.current);
 
     return () => observer.disconnect();
-  });
+  }, [refs.section]);
   return (
     <>
       <section
@@ -98,13 +101,13 @@ const Profession = () => {
           </div>
           <div className="education seperate">
             <h2>
-              Educations
+              Education
               <i className="bi bi-book" style={myStyle}></i>
             </h2>
             <ul>
               <li>
                 <i className="bi bi-star-half" style={myStyle}></i>
-                B.sc Entrepreneurship, Ekiti state University
+                B.Sc Entrepreneurship, Ekiti State University
               </li>
               <li>
                 <i className="bi bi-star-half" style={myStyle}></i>
@@ -124,20 +127,20 @@ const Profession = () => {
               </li>
               <li>
                 <i className="bi bi-star-half" style={myStyle}></i>
-                ecetera.
+                And more.
               </li>
             </ul>
           </div>
 
           <div className="hobby seperate">
             <h2>
-              hobbys
+              Hobbies
               <i className="bi bi-person-arms-up" style={myStyle}></i>
             </h2>
             <ul>
               <li>
                 <i className="bi bi-music-note" style={myStyle}></i>
-                music
+                Music
               </li>
               <li>
                 <i className="bi bi-camera-reels" style={myStyle}></i>
@@ -147,7 +150,7 @@ const Profession = () => {
           </div>
           <div className="language seperate">
             <h2>
-              languages
+              Languages
               <i className="bi bi-ear" style={myStyle}></i>
             </h2>
             <ul>

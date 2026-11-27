@@ -1,13 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const About = ({ color, button, scrollInto, head }) => {
   const [visible, setVisible] = useState({});
-  const refs = {
-    h1_1: useRef(null),
-    p_1: useRef(null),
-    h1_2: useRef(null),
-    p_2: useRef(null),
-  };
+  const refs = useMemo(
+    () => ({
+      h1_1: { current: null },
+      p_1: { current: null },
+      h1_2: { current: null },
+      p_2: { current: null },
+    }),
+    [],
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -30,7 +33,7 @@ const About = ({ color, button, scrollInto, head }) => {
     });
 
     return () => observer.disconnect();
-  });
+  }, [refs]);
 
   return (
     <section className="about">
@@ -77,6 +80,13 @@ const About = ({ color, button, scrollInto, head }) => {
             your business grow.
           </p>
         </div>
+      </div>
+
+      <div className="about-cta">
+        <button type="button" className={button} onClick={scrollInto}>
+          Start a project
+          <i className="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
       </div>
     </section>
   );

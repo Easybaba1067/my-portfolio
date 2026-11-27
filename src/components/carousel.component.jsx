@@ -10,18 +10,20 @@ const ResumeCarousel = () => {
   };
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
 
-  // Auto-play every 3 seconds
   useEffect(() => {
+    if (isPaused) return undefined;
+
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonies.length);
     }, 5000);
-    return () => clearInterval(interval);
-  }, []);
 
-  // Swipe detection
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
   };
@@ -50,54 +52,67 @@ const ResumeCarousel = () => {
 
   const previousBtn = () => {
     setCurrentIndex(
-      (prevIndex) => (prevIndex - 1 + testimonies.length) % testimonies.length
+      (prevIndex) => (prevIndex - 1 + testimonies.length) % testimonies.length,
     );
   };
 
   const goToSlide = (index) => {
     setCurrentIndex(index);
   };
+
   const fillterdTestimony = testimonies[currentIndex];
 
   return (
-    <>
-      <div className="carousel">
-        <div className="carousel-details">
-          <div className="slide-hide" onClick={previousBtn}>
-            <i className="bi bi-caret-left-fill" style={careerStyle}></i>
-          </div>
+    <section
+      className="carousel"
+      aria-roledescription="carousel"
+      aria-label="Client testimonials"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
+      <h2 className="section-title">What clients say</h2>
+
+      <div className="carousel-details">
+        <button
+          type="button"
+          className="slide-hide"
+          onClick={previousBtn}
+          aria-label="Previous testimonial"
+        >
+          <i className="bi bi-caret-left-fill" style={careerStyle}></i>
+        </button>
+        <div aria-live="polite" aria-atomic="true">
           <Testimony
             testimony={fillterdTestimony}
             handleTouchStart={handleTouchStart}
             handleTouchEnd={handleTouchEnd}
           />
-          <div className="slide-hide" onClick={nextBtn}>
-            <i className="bi bi-caret-right-fill" style={careerStyle}></i>
-          </div>
         </div>
-
-        <div className="dots" style={{ marginTop: "10px" }}>
-          {testimonies.map((_, index) => (
-            <span
-              key={index}
-              onClick={() => goToSlide(index)}
-              style={{
-                display: "inline-block",
-                width: "10px",
-                height: "10px",
-                borderRadius: "50%",
-                backgroundColor:
-                  index === currentIndex
-                    ? "var(--brand-500)"
-                    : "var(--border-strong)",
-                margin: "5px",
-                cursor: "pointer",
-              }}
-            ></span>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="slide-hide"
+          onClick={nextBtn}
+          aria-label="Next testimonial"
+        >
+          <i className="bi bi-caret-right-fill" style={careerStyle}></i>
+        </button>
       </div>
-    </>
+
+      <div className="dots">
+        {testimonies.map((testimony, index) => (
+          <button
+            key={testimony.small}
+            type="button"
+            onClick={() => goToSlide(index)}
+            className={index === currentIndex ? "active" : ""}
+            aria-label={`Show testimonial ${index + 1} of ${testimonies.length}`}
+            aria-current={index === currentIndex}
+          ></button>
+        ))}
+      </div>
+    </section>
   );
 };
 

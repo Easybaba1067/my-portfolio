@@ -1,14 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const Expirence = () => {
   const [visible, setVisible] = useState({});
-  const refs = {
-    h1: useRef(null),
-    h3_1: useRef(null),
-    p_1: useRef(null),
-    h3_2: useRef(null),
-    p_2: useRef(null),
-  };
+  const refs = useMemo(
+    () => ({
+      h1: { current: null },
+      h3_1: { current: null },
+      p_1: { current: null },
+      h3_2: { current: null },
+      p_2: { current: null },
+      h3_3: { current: null },
+      p_3: { current: null },
+    }),
+    [],
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,7 +36,7 @@ const Expirence = () => {
     });
 
     return () => observer.disconnect();
-  });
+  }, [refs]);
 
   return (
     <section className="expirence-section">
@@ -45,6 +50,9 @@ const Expirence = () => {
 
       <div className="content">
         <div className="sec-content">
+          <span className="service-icon" aria-hidden="true">
+            <i className="bi bi-window-stack"></i>
+          </span>
           <h3
             ref={refs.h3_1}
             data-id="h3_1"
@@ -67,6 +75,9 @@ const Expirence = () => {
         </div>
 
         <div className="sec-content">
+          <span className="service-icon" aria-hidden="true">
+            <i className="bi bi-phone"></i>
+          </span>
           <h3
             ref={refs.h3_2}
             data-id="h3_2"
@@ -86,6 +97,37 @@ const Expirence = () => {
             help businesses grow.
           </p>
         </div>
+
+        <div className="sec-content">
+          <span className="service-icon" aria-hidden="true">
+            <i className="bi bi-diagram-3"></i>
+          </span>
+          <h3
+            ref={refs.h3_3}
+            data-id="h3_3"
+            className={`${visible["h3_3"] ? "slide-in" : ""}`}
+          >
+            Custom software & APIs
+          </h3>
+          <p
+            ref={refs.p_3}
+            data-id="p_3"
+            className={`${visible["p_3"] ? "slide-in" : ""}`}
+          >
+            Need something off the shelf products can't handle? We design custom
+            dashboards, internal tools, integrations, and APIs that fit the way
+            your business already works, with security, performance, and
+            long-term maintainability built in.
+          </p>
+        </div>
+      </div>
+
+      <div className="service-cta">
+        <span>Not sure what you need?</span>
+        <a href="#contact">
+          Let's talk it through
+          <i className="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
       </div>
     </section>
   );

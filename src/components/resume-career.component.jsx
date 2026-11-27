@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const Career = () => {
   const [visible, setVisible] = useState({});
-  const refs = {
-    h1: useRef(null),
-    h2_1: useRef(null),
-    p_1: useRef(null),
-    h2_2: useRef(null),
-    p_2: useRef(null),
-    h2_3: useRef(null),
-    p_3: useRef(null),
-  };
+  const refs = useMemo(
+    () => ({
+      h1: { current: null },
+      h2_1: { current: null },
+      p_1: { current: null },
+      h2_2: { current: null },
+      p_2: { current: null },
+      h2_3: { current: null },
+      p_3: { current: null },
+    }),
+    [],
+  );
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -33,7 +36,7 @@ const Career = () => {
     });
 
     return () => observer.disconnect();
-  });
+  }, [refs]);
 
   const careerStyle = {
     fontSize: "1.4rem",
@@ -49,7 +52,7 @@ const Career = () => {
           data-id="h1"
           className={`${visible["h1"] ? "slide-in" : ""}`}
         >
-          what i do <i className="bi bi-briefcase" style={careerStyle}></i>
+          What I do <i className="bi bi-briefcase" style={careerStyle}></i>
           <div className="line"></div>
         </h1>
 
@@ -96,8 +99,8 @@ const Career = () => {
             data-id="p_2"
             className={`${visible["p_2"] ? "slide-in" : ""}`}
           >
-            As a UI/UX designer, i design user-friendly interfaces and enhance
-            user experiences. i conduct research, create wireframes, and develop
+            As a UI/UX designer, I design user-friendly interfaces and enhance
+            user experiences. I conduct research, create wireframes, and develop
             prototypes to ensure intuitive and visually appealing designs. My
             goal is to make digital interactions seamless and enjoyable for
             users.
